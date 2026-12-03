@@ -1,266 +1,30 @@
 <!--
-Copyright ©2026 Lisa Tang Group, LLC dba Explore Uniquely You.
-
-All Rights Reserved.
+Copyright ©2026 Lisa Tang Group, LLC dba Explore Uniquely You. All Rights Reserved.
 
 This source code and associated materials are protected by copyright law.
 No permission is granted to copy, modify, distribute, or use this code,
 in whole or in part, without prior written permission from the copyright holder.
 -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rooted and Rising: Career Affirmation Cards by Explore Uniquely You</title>
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
-
-  body {
-    font-family: Georgia, serif;
-    min-height: 100vh;
-  }
-
-  .page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
-    background: linear-gradient(to bottom right, #fbbf24, #fdba74, #f43f5e);
-  }
-
-  .container { width: 100%; max-width: 28rem; }
-  .container.wide { max-width: 32rem; }
-
-  .center { text-align: center; }
-  .stack { display: flex; flex-direction: column; gap: 2rem; }
-  .stack-sm { display: flex; flex-direction: column; gap: 0.75rem; }
-
-  h1 {
-    font-size: 3rem;
-    line-height: 1;
-    font-weight: 400;
-    letter-spacing: 0.025em;
-    color: #78350f;
-  }
-  .tagline {
-    font-size: 1rem;
-    font-weight: 500;
-    font-style: italic;
-    color: #92400e;
-  }
-  .prompt {
-    font-size: 1.125rem;
-    font-weight: 500;
-    color: #78350f;
-    padding-top: 0.5rem;
-  }
-  .drawing-from {
-    font-size: 1rem;
-    font-weight: 500;
-    color: #78350f;
-    padding-top: 0.5rem;
-  }
-
-  /* Category selection panel */
-  .panel {
-    background: rgba(255, 255, 255, 0.3);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border-radius: 1.5rem;
-    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15), 0 8px 10px -6px rgba(0,0,0,0.15);
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-  .cat-btn {
-    width: 100%;
-    padding: 1.25rem;
-    border-radius: 0.75rem;
-    border: 2px solid transparent;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: inherit;
-    font-size: 1.125rem;
-    font-weight: 500;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-  .check { display: inline-flex; }
-  .link-btn {
-    width: 100%;
-    padding: 1rem;
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 500;
-    color: #78350f;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .link-btn:hover { color: #451a03; }
-
-  /* Buttons */
-  .btn {
-    font-family: inherit;
-    font-weight: 600;
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: background-color 0.3s, opacity 0.3s;
-  }
-  .btn-dark {
-    background: #78350f;
-    color: #FFF5E6;
-    border: 2px solid #78350f;
-    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2), 0 4px 6px -4px rgba(0,0,0,0.2);
-  }
-  .btn-light {
-    background: rgba(255, 255, 255, 0.9);
-    color: #78350f;
-    border: 2px solid #78350f;
-  }
-  .btn:disabled {
-    background: #9CA3AF;
-    border-color: #9CA3AF;
-    color: #FFF5E6;
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .btn-continue {
-    align-self: center;
-    padding: 1rem 2.5rem;
-    font-size: 1.125rem;
-  }
-  .row { display: flex; gap: 0.75rem; }
-  .row .btn {
-    flex: 1;
-    padding: 0.75rem 1.5rem;
-    font-size: 1rem;
-  }
-
-  /* Deck + shuffle animation */
-  .deck-area {
-    height: 16rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .deck {
-    width: 12rem;
-    height: 16rem;
-    border-radius: 0.75rem;
-    background: #78350f;
-    color: #FFF5E6;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
-    transition: transform 0.3s;
-  }
-  .deck:hover { transform: scale(1.05); }
-  .shuffling { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-  .shuffle-cards { display: flex; justify-content: center; gap: 0.5rem; }
-  .shuffle-card {
-    width: 8rem;
-    height: 11rem;
-    border-radius: 0.75rem;
-    background: #78350f;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
-    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-  .shuffling p { font-size: 1.125rem; font-weight: 500; color: #78350f; }
-  @keyframes pulse { 50% { opacity: 0.5; } }
-
-  /* Drawn card */
-  .card-view {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    opacity: 0;
-    transform: translateY(1rem);
-    transition: opacity 0.7s, transform 0.7s;
-  }
-  .card-view.visible { opacity: 1; transform: translateY(0); }
-  #card-view:focus { outline: none; }
-  .card {
-    border: 1px solid black;
-    border-radius: 1.5rem;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
-    padding: 2.5rem;
-    min-height: 24rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    text-align: center;
-    gap: 1.5rem;
-    overflow: hidden;
-  }
-  .card-category {
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    opacity: 0.8;
-  }
-  .card-title {
-    font-size: 2.25rem;
-    font-weight: 600;
-    letter-spacing: 0.025em;
-    line-height: 1.25;
-  }
-  .card-subtitle {
-    font-size: 1.5rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.025em;
-  }
-  .card-message {
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.625;
-    padding-top: 1rem;
-  }
-
-  /* Footer */
-  .footer {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.875rem;
-    color: #451a03;
-  }
-  .footer a { color: inherit; font-weight: 600; text-decoration: underline; }
-  .footer a:hover { color: #000; }
-
-  /* Keyboard focus */
-  button:focus-visible, a:focus-visible {
-    outline: 3px solid #451a03;
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .shuffle-card { animation: none; }
-    .card-view, .deck, .cat-btn, .btn { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="rooted-and-rising.css" />
 </head>
 <body>
 <div class="page">
 
+  <div class="container wide">
+    <header class="stack center">
+      <h1>Rooted and Rising</h1>
+      <p class="tagline">Career Affirmation Cards</p>
+    </header>
   <!-- CATEGORY SELECTION SCREEN -->
-  <div id="select-screen" class="container wide">
-    <div class="stack center">
-      <div class="stack-sm">
-        <h1>Rooted and Rising</h1>
-        <p class="tagline">Career Affirmation Cards</p>
-        <p class="prompt">Choose one or more categories for your reading</p>
-      </div>
+    <div id="select-screen" class="stack center">
+      <p class="prompt">Choose one or more categories for your reading</p>
 
       <div class="panel">
         <div id="category-list" style="display:flex;flex-direction:column;gap:1rem;"></div>
@@ -268,295 +32,57 @@ in whole or in part, without prior written permission from the copyright holder.
       </div>
 
       <button type="button" id="continue-btn" class="btn btn-dark btn-continue" disabled>Continue</button>
-
-      <div class="footer" style="padding-top:1rem;">
-        <p>Disclaimer: The content and material presented is for entertainment purposes and personal use only. See <a href="https://exploreuniquelyyou.com/disclaimers/" target="_blank" rel="noopener noreferrer">website</a> for full disclaimers.</p>
-        <p>&copy; 2026 Lisa Tang Group, LLC dba Explore Uniquely You. All Rights Reserved.</p>
-      </div>
     </div>
-  </div>
 
-  <!-- DRAW SCREEN -->
-  <div id="draw-screen" class="container center" hidden>
-
-    <!-- Deck view (before a card is drawn) -->
-    <div id="deck-view" class="stack">
-      <div class="stack-sm">
-        <h1>Rooted and Rising</h1>
-        <p class="tagline">Career Affirmation Cards</p>
-        <p class="drawing-from" id="drawing-from"></p>
-      </div>
-
-      <div class="deck-area">
-        <div id="deck" class="deck" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+    <!-- DRAW SCREEN -->
+    <div id="draw-screen" class="stack center" hidden>
+      <!-- Deck view (before a card is drawn) -->
+      <div id="deck-view" class="stack">
+        <div class="stack-sm">
+          <p class="drawing-from" id="drawing-from"></p>
         </div>
-        <div id="shuffling" class="shuffling" hidden>
-          <div class="shuffle-cards" aria-hidden="true">
-            <div class="shuffle-card" style="transform:rotate(-15deg);animation-delay:0s"></div>
-            <div class="shuffle-card" style="transform:rotate(0deg);animation-delay:0.2s"></div>
-            <div class="shuffle-card" style="transform:rotate(15deg);animation-delay:0.4s"></div>
+
+        <div class="deck-area">
+          <div id="deck" class="deck" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
           </div>
-          <p>Shuffling...</p>
+          <div id="shuffling" class="shuffling" hidden>
+            <div class="shuffle-cards" aria-hidden="true">
+              <div class="shuffle-card" style="transform:rotate(-15deg);animation-delay:0s"></div>
+              <div class="shuffle-card" style="transform:rotate(0deg);animation-delay:0.2s"></div>
+              <div class="shuffle-card" style="transform:rotate(15deg);animation-delay:0.4s"></div>
+            </div>
+            <p>Shuffling...</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <button type="button" id="draw-btn" class="btn btn-dark">Draw Card</button>
+          <button type="button" id="change-btn" class="btn btn-light">Change Categories</button>
         </div>
       </div>
 
-      <div class="row">
-        <button type="button" id="draw-btn" class="btn btn-dark">Draw Card</button>
-        <button type="button" id="change-btn" class="btn btn-light">Change Categories</button>
+      <!-- Drawn card view -->
+      <div id="card-view" class="card-view" tabindex="-1" hidden>
+        <div id="card" class="card">
+          <p id="card-category" class="card-category"></p>
+          <h2 id="card-title" class="card-title"></h2>
+          <p id="card-subtitle" class="card-subtitle"></p>
+          <p id="card-message" class="card-message"></p>
+        </div>
+        <div class="row">
+          <button type="button" id="new-reading-btn" class="btn btn-light">New Reading</button>
+          <button type="button" id="draw-another-btn" class="btn btn-dark">Draw Another</button>
+        </div>
       </div>
     </div>
-
-    <!-- Drawn card view -->
-    <div id="card-view" class="card-view" tabindex="-1" hidden>
-      <div id="card" class="card">
-        <p id="card-category" class="card-category"></p>
-        <h2 id="card-title" class="card-title"></h2>
-        <p id="card-subtitle" class="card-subtitle"></p>
-        <p id="card-message" class="card-message"></p>
-      </div>
-      <div class="row">
-        <button type="button" id="new-reading-btn" class="btn btn-light">New Reading</button>
-        <button type="button" id="draw-another-btn" class="btn btn-dark">Draw Another</button>
-      </div>
-    </div>
-
-    <div class="footer" style="margin-top:2rem;">
+    <footer class="footer" style="margin-top:2rem;">
       <p>Disclaimer: The content and material presented is for entertainment purposes and personal use only. See <a href="https://exploreuniquelyyou.com/disclaimers/" target="_blank" rel="noopener noreferrer">website</a> for full disclaimers.</p>
       <p>&copy; 2026 Lisa Tang Group, LLC dba Explore Uniquely You. All Rights Reserved.</p>
-    </div>
+    </footer>
   </div>
-
 </div>
 
-<script>
-  // ---------- CARD DATA ----------
-  const cards = [
-    // Resilience & Self-Worth (11 cards)
-    { title: "Unshaken Core", subtitle: "Strong Worth Remains", message: "My value is not tied to a role or title. I carry my worth within me.", category: "Resilience & Self-Worth" },
-    { title: "Rooted Strength", subtitle: "I Am Enough", message: "Even in uncertainty, I know I am capable, worthy, and resilient.", category: "Resilience & Self-Worth" },
-    { title: "Inner Anchor", subtitle: "Worth Never Wavers", message: "No circumstance can diminish the truth of my value.", category: "Resilience & Self-Worth" },
-    { title: "Solid Ground", subtitle: "Confidence Runs Deep", message: "I remain steady in who I am, no matter what changes around me.", category: "Resilience & Self-Worth" },
-    { title: "Light Within", subtitle: "My Value Shines", message: "My brilliance and gifts shine brighter than any job title.", category: "Resilience & Self-Worth" },
-    { title: "True Identity", subtitle: "Beyond Job Labels", message: "I am more than my role\u2014I am a whole and worthy being.", category: "Resilience & Self-Worth" },
-    { title: "Strength Rising", subtitle: "Unbreakable Inner Core", message: "Challenges do not define me; they reveal my strength.", category: "Resilience & Self-Worth" },
-    { title: "Inherent Worth", subtitle: "Whole and Worthy", message: "My effort has meaning, my journey has value, and I am enough.", category: "Resilience & Self-Worth" },
-    { title: "Brave Spirit", subtitle: "Courage Within Grows", message: "I face this transition with courage, dignity, and hope.", category: "Resilience & Self-Worth" },
-    { title: "Centered Power", subtitle: "Steady Heart Strong", message: "I stay centered in my truth, confident in my future.", category: "Resilience & Self-Worth" },
-    { title: "Worthy Always", subtitle: "My True Essence", message: "My worth is permanent, untouchable, and always within me.", category: "Resilience & Self-Worth" },
-
-    // Letting Go & Healing (10 cards)
-    { title: "Gentle Release", subtitle: "Let Go Now", message: "I release what no longer serves me and open space for peace.", category: "Letting Go & Healing" },
-    { title: "Healing Pause", subtitle: "Tender Inner Reset", message: "It's safe to pause. I allow time for my heart to mend and renew.", category: "Letting Go & Healing" },
-    { title: "Release Weight", subtitle: "Breathe It Out", message: "I exhale the heaviness of the past and make space for newness.", category: "Letting Go & Healing" },
-    { title: "Soft Closure", subtitle: "Peaceful Goodbyes Heal", message: "I honor what has been, and I lovingly let it go.", category: "Letting Go & Healing" },
-    { title: "Forgive Myself", subtitle: "Compassion Always Wins", message: "I release blame, regret, and shame. I meet myself with compassion.", category: "Letting Go & Healing" },
-    { title: "Flowing Onward", subtitle: "Past Dissolves Now", message: "I allow the river of life to carry me forward with grace.", category: "Letting Go & Healing" },
-    { title: "Healing Light", subtitle: "Warmth Restores Me", message: "Gentle healing light surrounds me, restoring hope within.", category: "Letting Go & Healing" },
-    { title: "Clear Space", subtitle: "Open Heart Ahead", message: "As I let go, I create space for fresh blessings to arrive.", category: "Letting Go & Healing" },
-    { title: "Kind Embrace", subtitle: "Kindness For Me", message: "I speak to myself with softness, patience, and care.", category: "Letting Go & Healing" },
-    { title: "Open Heart", subtitle: "Releasing Brings Freedom", message: "Letting go is not loss; it is liberation.", category: "Letting Go & Healing" },
-
-    // New Opportunities (10 cards)
-    { title: "Fresh Horizon", subtitle: "Doors Now Open", message: "Every ending creates space for beginnings I hadn't yet imagined.", category: "New Opportunities" },
-    { title: "Path Awakens", subtitle: "Next Chapter Emerging", message: "I trust the unknown path before me. It leads to aligned opportunities.", category: "New Opportunities" },
-    { title: "Bright Gateway", subtitle: "Step Forward Now", message: "I walk through new doors with courage and anticipation.", category: "New Opportunities" },
-    { title: "Next Chapter", subtitle: "Possibility Awaits Me", message: "This moment is a threshold to exciting, undiscovered opportunities.", category: "New Opportunities" },
-    { title: "New Dawn", subtitle: "Promise Of Change", message: "Every sunrise reminds me of the endless opportunities ahead.", category: "New Opportunities" },
-    { title: "Clear Direction", subtitle: "Guided Forward Steps", message: "I am led toward paths that align with my soul's purpose.", category: "New Opportunities" },
-    { title: "Fresh Start", subtitle: "Beginning Again Strong", message: "Starting anew is a gift, and I embrace it fully.", category: "New Opportunities" },
-    { title: "Aligned Path", subtitle: "Trust The Journey", message: "The right career path is opening before me, step by step.", category: "New Opportunities" },
-    { title: "Golden Doors", subtitle: "Welcome Newness In", message: "Opportunities arrive at the perfect time. I am ready to receive them.", category: "New Opportunities" },
-    { title: "Infinite Choices", subtitle: "Future Wide Open", message: "There are countless ways my skills can shine in the world.", category: "New Opportunities" },
-
-    // Abundance Mindset (11 cards)
-    { title: "Overflow Ahead", subtitle: "Trust In Flow", message: "Abundance is already on its way to me. I welcome it fully.", category: "Abundance Mindset" },
-    { title: "Career Bloom", subtitle: "Prosperity Within Reach", message: "The right opportunities unfold naturally. I am guided toward prosperity.", category: "Abundance Mindset" },
-    { title: "Magnetic Growth", subtitle: "Attract With Ease", message: "I naturally attract the people and opportunities aligned with my highest good.", category: "Abundance Mindset" },
-    { title: "Wealth Within", subtitle: "Overflowing Potential Here", message: "Abundance begins inside me and flows outward.", category: "Abundance Mindset" },
-    { title: "Open Hands", subtitle: "Ready To Receive", message: "I open my hands, my heart, and my life to new abundance.", category: "Abundance Mindset" },
-    { title: "Unlimited Flow", subtitle: "Prosperity All Around", message: "I see abundance everywhere, and it continues to expand.", category: "Abundance Mindset" },
-    { title: "Blessings Near", subtitle: "Trust Abundance Now", message: "I am surrounded by blessings, seen and unseen.", category: "Abundance Mindset" },
-    { title: "Generous Spirit", subtitle: "Give and Grow", message: "The more I share, the more abundance flows back to me.", category: "Abundance Mindset" },
-    { title: "Aligned Wealth", subtitle: "Purpose Creates Prosperity", message: "Work aligned with my purpose naturally brings prosperity.", category: "Abundance Mindset" },
-    { title: "Fruitful Path", subtitle: "Success Blossoms Here", message: "The seeds I plant now grow into abundant opportunities.", category: "Abundance Mindset" },
-    { title: "Endless Supply", subtitle: "Overflow Comes Easily", message: "The universe is abundant, and I am part of its flow.", category: "Abundance Mindset" },
-
-    // Self-Care & Balance (10 cards)
-    { title: "Sacred Rest", subtitle: "Time To Restore", message: "This is my time to rest, recharge, and rise stronger.", category: "Self-Care & Balance" },
-    { title: "Gentle Balance", subtitle: "Nurture My Energy", message: "I honor my body and spirit by choosing balance in all things.", category: "Self-Care & Balance" },
-    { title: "Quiet Space", subtitle: "Stillness Heals Me", message: "I allow myself moments of silence to restore inner clarity.", category: "Self-Care & Balance" },
-    { title: "Daily Renewal", subtitle: "Care For Self", message: "I choose small, nourishing acts of care each day.", category: "Self-Care & Balance" },
-    { title: "Healthy Boundaries", subtitle: "Protect My Peace", message: "Saying no with love keeps my energy aligned and whole.", category: "Self-Care & Balance" },
-    { title: "Soul Rest", subtitle: "Breathe, Pause, Heal", message: "Rest is productive. My spirit restores in stillness.", category: "Self-Care & Balance" },
-    { title: "Harmony Within", subtitle: "Body, Mind, Spirit", message: "I care for my body, mind, and spirit equally and lovingly.", category: "Self-Care & Balance" },
-    { title: "Calm Center", subtitle: "Peaceful Grounding", message: "I breathe deeply, finding balance in this present moment.", category: "Self-Care & Balance" },
-    { title: "Self-Priority", subtitle: "I Choose Me", message: "Caring for myself first strengthens all areas of my life.", category: "Self-Care & Balance" },
-    { title: "Steady Rhythm", subtitle: "Balance Brings Strength", message: "Life unfolds more beautifully when I honor my natural rhythm.", category: "Self-Care & Balance" }
-  ];
-
-  const categories = [
-    "Resilience & Self-Worth",
-    "Letting Go & Healing",
-    "New Opportunities",
-    "Abundance Mindset",
-    "Self-Care & Balance"
-  ];
-
-  const categoryColors = {
-    "Resilience & Self-Worth": { bg: "#4D334D", text: "#FFF5E6" },
-    "Letting Go & Healing":    { bg: "#99CCCC", text: "#333333" },
-    "New Opportunities":       { bg: "#FFCC66", text: "#282828" },
-    "Abundance Mindset":       { bg: "#517b51", text: "#FAFAF0" },
-    "Self-Care & Balance":     { bg: "#B2AACC", text: "#2D1E3C" }
-  };
-
-  // ---------- ELEMENTS ----------
-  const $ = (id) => document.getElementById(id);
-  const selectScreen = $('select-screen');
-  const drawScreen = $('draw-screen');
-  const categoryList = $('category-list');
-  const selectAllBtn = $('select-all-btn');
-  const continueBtn = $('continue-btn');
-  const drawingFrom = $('drawing-from');
-  const deckView = $('deck-view');
-  const deck = $('deck');
-  const shuffling = $('shuffling');
-  const changeBtn = $('change-btn');
-  const drawBtn = $('draw-btn');
-  const cardView = $('card-view');
-  const cardBox = $('card');
-  const newReadingBtn = $('new-reading-btn');
-  const drawAnotherBtn = $('draw-another-btn');
-
-  const CHECK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-
-  // ---------- STATE ----------
-  let selected = [];
-  let shuffleTimer = null;
-  const catButtons = {};
-
-  // ---------- CATEGORY SELECTION ----------
-  categories.forEach((cat) => {
-    const c = categoryColors[cat];
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'cat-btn';
-    btn.style.backgroundColor = c.bg;
-    btn.style.borderColor = c.bg;
-    btn.style.color = c.text;
-    btn.setAttribute('aria-pressed', 'false');
-
-    const label = document.createElement('span');
-    label.textContent = cat;
-
-    const check = document.createElement('span');
-    check.className = 'check';
-    check.setAttribute('aria-hidden', 'true');
-    check.innerHTML = CHECK_SVG;
-    check.hidden = true;
-
-    btn.append(label, check);
-    btn.addEventListener('click', () => toggleCategory(cat));
-    categoryList.appendChild(btn);
-    catButtons[cat] = { btn, check };
-  });
-
-  function updateSelection() {
-    categories.forEach((cat) => {
-      const isSelected = selected.includes(cat);
-      catButtons[cat].check.hidden = !isSelected;
-      catButtons[cat].btn.setAttribute('aria-pressed', String(isSelected));
-    });
-    continueBtn.disabled = selected.length === 0;
-  }
-
-  function toggleCategory(cat) {
-    selected = selected.includes(cat)
-      ? selected.filter((c) => c !== cat)
-      : [...selected, cat];
-    updateSelection();
-  }
-
-  selectAllBtn.addEventListener('click', () => {
-    selected = [...categories];
-    updateSelection();
-  });
-
-  // ---------- SCREEN FLOW ----------
-  function showSelect() {
-    clearTimeout(shuffleTimer);
-    drawScreen.hidden = true;
-    selectScreen.hidden = false;
-  }
-
-  function showDeck() {
-    cardView.hidden = true;
-    cardView.classList.remove('visible');
-    deckView.hidden = false;
-    deck.hidden = false;
-    shuffling.hidden = true;
-    drawBtn.disabled = false;
-    drawBtn.textContent = 'Draw Card';
-  }
-
-  continueBtn.addEventListener('click', () => {
-    if (selected.length === 0) return;
-    selectScreen.hidden = true;
-    drawScreen.hidden = false;
-    drawingFrom.textContent = 'Drawing from: ' + selected.join(', ');
-    showDeck();
-  });
-
-  changeBtn.addEventListener('click', showSelect);
-
-  function shuffleAndDraw() {
-    drawBtn.disabled = true;
-    drawBtn.textContent = 'Shuffling...';
-    deck.hidden = true;
-    shuffling.hidden = false;
-
-    const available = cards.filter((c) => selected.includes(c.category));
-
-    shuffleTimer = setTimeout(() => {
-      const card = available[Math.floor(Math.random() * available.length)];
-      showCard(card);
-    }, 1500);
-  }
-
-  function showCard(card) {
-    const colors = categoryColors[card.category];
-    cardBox.style.backgroundColor = colors.bg;
-    cardBox.style.color = colors.text;
-    $('card-category').textContent = card.category;
-    $('card-title').textContent = card.title;
-    $('card-subtitle').textContent = card.subtitle;
-    $('card-message').textContent = card.message;
-
-    deckView.hidden = true;
-    cardView.hidden = false;
-    cardView.classList.remove('visible');
-    void cardView.offsetWidth; // force a reflow so the fade-in plays
-
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        cardView.classList.add('visible');
-        cardView.focus({ preventScroll: true });
-      }, 50);
-    });
-  }
-
-  drawBtn.addEventListener('click', shuffleAndDraw);
-  drawAnotherBtn.addEventListener('click', showDeck);
-
-  newReadingBtn.addEventListener('click', () => {
-    selected = [];
-    updateSelection();
-    showDeck();
-    showSelect();
-  });
-
-  updateSelection();
-</script>
+<script src="rooted-and-rising.js"></script>
 </body>
 </html>
