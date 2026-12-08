@@ -227,6 +227,7 @@ h1 {
   gap: 0.5rem;
   font-size: 0.875rem;
   color: #451a03;
+  margin-top: 2rem;
 }
 .footer a { color: inherit; font-weight: 600; text-decoration: underline; }
 .footer a:hover { color: #000; }
